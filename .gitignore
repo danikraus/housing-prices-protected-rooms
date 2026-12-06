@@ -1,0 +1,5 @@
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.csv
+!sample_housing_transactions.csv
