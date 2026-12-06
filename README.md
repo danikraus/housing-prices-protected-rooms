@@ -1,19 +1,18 @@
 # Housing Prices and Protected Rooms
 
-An economics seminar project on whether the price-per-square-meter gap between apartments with and without a protected room (mamad) changed around October 7, 2023.
+An economics seminar on how the price-per-square-meter gap between two construction-era groups changed around October 7, 2023. The project uses **1,636 apartment transactions** from Rishon LeZion, Petah Tikva, Haifa, Ashkelon and Nahariya, covering March 2023 through April 2026.
 
-## Analysis
+## Data and method
 
-- Estimate the association between log price per square meter, protected-room status and the post–October 7 period, controlling for apartment age and floor area.
-- Compare a pooled model with regional subsets and use HC3 robust standard errors.
-- Run a pre-period placebo check using July 1, 2023 as the comparison date.
-- Plot the price-per-square-meter gaps in Rishon LeZion and the share of transactions with protected rooms across all five cities.
+The [Israel Tax Authority real-estate database](https://www.gov.il/en/service/real_estate_information) is the source for the transactions in the prepared [project CSV](master_data_final_v5.csv). The `has_mamad` variable separates earlier- and later-built apartments in this sample. The study uses it as a construction-era proxy for a protected room.
 
-The specification estimates changes in an observed price gap. It does not establish a causal effect.
+The notebook fits pooled and regional regressions using log price per square meter. It controls for apartment age and floor area, uses HC3 robust standard errors, and runs a July 2023 placebo check using pre–October 7 data. Two charts show observed prices in Rishon LeZion and the mix of transactions in the five-city sample.
 
-## Reproduce the demonstration
+In the pooled model, the estimated change in the relative price per square meter was **+1.2%** (95% confidence interval **−7.0% to +10.0%**). The interval includes zero. These results describe associations within the selected sample.
 
-Python 3.12 is recommended. From the repository root, run:
+## Run locally
+
+From the repository root, using Python 3.12:
 
 ```bash
 python -m venv .venv
@@ -22,6 +21,4 @@ python -m pip install -r requirements.txt
 python -m notebook
 ```
 
-Open [housing_prices_analysis.ipynb](housing_prices_analysis.ipynb) and run all cells from the start. The notebook reads [sample_housing_transactions.csv](sample_housing_transactions.csv), which contains 360 synthetic records. The original seminar data are not distributed here. All estimates produced with the sample demonstrate the workflow only.
-
-Set HOUSING_DATA_PATH before launching Jupyter to point to a compatible CSV you have permission to use. The notebook expects ISO-format sale dates and the eight columns listed in the sample CSV.
+Open [housing_prices_analysis.ipynb](housing_prices_analysis.ipynb) and run all cells. It loads the bundled transaction file by default. Use `HOUSING_DATA_PATH=sample_housing_transactions.csv` to run the same workflow on the synthetic sample.
